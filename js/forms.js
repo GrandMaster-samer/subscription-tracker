@@ -1,7 +1,7 @@
 // Everything that changes customers, subscriptions, payments and packages.
 import { addMonths, dayOf, isISO, renewDates, todayISO } from './dates.js';
 import { cleanText, isMonths, newId, newSub, saleEntries } from './data.js';
-import { CURRENCIES, amountText, formatMoney, owes, parseAmount, priceFor } from './money.js';
+import { CURRENCIES, amountText, convert, formatMoney, owes, parseAmount, priceFor } from './money.js';
 import { cleanPhone, formatPhone } from './phone.js';
 import { monthsText, niceDate, t } from './i18n.js';
 import { deleteCustomers, owed, protect, samples, save, state } from './store.js';
@@ -13,12 +13,12 @@ const options = (pairs) => pairs.map(([v, label]) => h('option', { value: v }, l
 const moneyInput = (value = '') => textInput(value, { inputmode: 'decimal', maxlength: 16, dir: 'ltr' });
 
 // ---------- shared field groups ----------
-function paymentFields(kinds) {
+function paymentFields(kinds, onchange) {
   const amount = moneyInput();
   const amountField = field(t('paidAmount'), amount);
   const hint = h('p', { class: 'hint' }, t('oldHint'));
   const kind = chips(t('howPaid'), kinds.map((k) => [k, t(k)]), 'full', update);
-  const currency = chips(t('payCurrency'), currencyOptions(), 'USD');
+  const currency = chips(t('payCurrency'), currencyOptions(), 'USD', onchange);
   function update() {
     amountField.hidden = kind.value !== 'part';
     currency.el.hidden = !['full', 'part'].includes(kind.value);
@@ -28,6 +28,7 @@ function paymentFields(kinds) {
   update();
   return {
     el: [kind.el, currency.el, amountField, hint],
+    get currency() { return currency.value; },
     read() {
       const pay = { kind: kind.value, currency: currency.value };
       if (pay.kind === 'part') {
@@ -162,7 +163,7 @@ export function editSub(customer, sub) {
 
 export function renew(customer, sub) {
   const today = todayISO();
-  const payment = paymentFields(['full', 'part', 'none']);
+  const payment = paymentFields(['full', 'part', 'none'], () => drawMonths());
   const error = h('p', { class: 'error', role: 'alert' });
   let busy = false; // a double tap must not renew twice
   const renewFor = async (months) => {
@@ -185,20 +186,26 @@ export function renew(customer, sub) {
       }
     });
   };
+  // Shows the price in the currency the customer is paying with, so the amount to collect is on the button.
+  const months = h('div', { class: 'months' });
+  const drawMonths = () => months.replaceChildren(...RENEW_MONTHS.map((n) => h('button', { type: 'button', class: 'month', onclick: () => renewFor(n) },
+    h('strong', {}, monthsText(n)), bdi(formatMoney(convert(priceFor(sub, n), sub.currency, payment.currency, state.settings.rate), payment.currency)),
+    h('small', {}, t('until', { date: niceDate(renewDates(sub, n, today).expires) })))));
+  drawMonths();
   const dialog = sheet(t('renewTitle', { name: customer.name }),
     h('p', { class: 'muted' }, bdi(sub.name)), payment.el, error,
     h('p', { class: 'label' }, t('pickMonths')),
-    h('div', { class: 'months' }, RENEW_MONTHS.map((n) => h('button', { type: 'button', class: 'month', onclick: () => renewFor(n) },
-      h('strong', {}, monthsText(n)), bdi(formatMoney(priceFor(sub, n), sub.currency)),
-      h('small', {}, t('until', { date: niceDate(renewDates(sub, n, today).expires) }))))));
+    months);
 }
 
 // ---------- payments and debts ----------
 export function recordEntry(customer, type) {
   const today = todayISO();
   const due = owed(customer.id);
-  const currency = chips(t('currency'), currencyOptions(), 'USD');
-  const amount = moneyInput(type === 'payment' && owes(due) ? amountText(due, 'USD') : '');
+  const dueText = (cur) => type === 'payment' && owes(due) ? amountText(convert(due, 'USD', cur, state.settings.rate), cur) : '';
+  const amount = moneyInput(dueText('USD'));
+  // A typed number never carries over to the other currency: 5 dollars must not become 5 pounds.
+  const currency = chips(t('currency'), currencyOptions(), 'USD', (cur) => { amount.value = dueText(cur); });
   const date = h('input', { type: 'date', value: today, max: today });
   const dialog = sheet(`${t(type === 'payment' ? 'recordPayment' : 'addDebt')}: ${customer.name}`,
     type === 'payment' && owes(due) && h('p', { class: 'muted' }, t('owedNow'), ' ', bdi(formatMoney(due, 'USD'))),

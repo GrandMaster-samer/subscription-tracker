@@ -1,6 +1,6 @@
 // Keeps the app files on the phone so it opens offline. Customer data is not here; it is in IndexedDB.
 // VERSION changes with the files: `npm test` fails and prints the new value when it is out of date.
-const VERSION = '7da1fe3a7ddb';
+const VERSION = '273cadda6677';
 const PREFIX = 'subtrack-'; // every app on this github.io address shares cache storage, so touch only our own
 const CACHE = PREFIX + VERSION;
 const FILES = [

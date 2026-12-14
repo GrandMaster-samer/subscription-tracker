@@ -77,6 +77,10 @@ Security: every field is validated before it is stored, text is only added to th
 - Moving real data from `localStorage` to IndexedDB safely, and checking backup files before using them.
 - Building an offline, right-to-left phone app for a real need: renewal tracking for a subscription service.
 
+## Going back to an earlier version
+
+Each release is tagged. Save a backup first, then redeploy the older tag. Version 1 can only show the customers as they were on the day they were moved, without later payments or renewals, so normally it is better to stay on version 2 and restore a backup.
+
 ## License
 
 MIT. See [`LICENSE`](LICENSE).

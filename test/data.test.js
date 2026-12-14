@@ -59,7 +59,7 @@ test('unknown fields are dropped and hidden characters removed', () => {
   const d = JSON.parse(makeBackup(data));
   d.customers[0].evil = 'x';
   assert.equal('evil' in readBackup(JSON.stringify(d)).customers[0], false);
-  assert.equal(cleanText(' a‮b\u0000 ', 10), 'a b');
+  assert.equal(cleanText(' a\u202eb\u0000 ', 10), 'a b');
 });
 
 const customers = [

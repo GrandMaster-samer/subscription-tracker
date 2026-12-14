@@ -43,7 +43,7 @@ test('amount text', () => {
 
 test('Lebanese phones are cleaned to one form', () => {
   for (const p of ['03 123456', '3123456', '+961 3 123 456', '0096103123456', '9613123456', '٠٣١٢٣٤٥٦']) assert.equal(cleanPhone(p), '9613123456', p);
-  for (const p of ['71 123 456', '71-123-456', '+96171123456', '0096171123456', '961 71 123456', '‪+961 71 123 456‬']) assert.equal(cleanPhone(p), '96171123456', p);
+  for (const p of ['71 123 456', '71-123-456', '+96171123456', '0096171123456', '961 71 123456', '\u202a+961 71 123 456\u202c']) assert.equal(cleanPhone(p), '96171123456', p);
   assert.equal(cleanPhone('+971 50 123 4567'), '971501234567');
   for (const p of ['', null, '123', '9.61E+09', '71 123 4567', '+961 12', 'abc', '71123456;x']) assert.equal(cleanPhone(p), null, String(p));
   assert.equal(formatPhone('9613123456'), '03 123 456');

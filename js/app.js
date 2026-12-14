@@ -151,7 +151,7 @@ const route = () => { const [name, id] = (location.hash.slice(1) || 'today').spl
 function render() {
   const { name, id } = route();
   const customer = name === 'c' && state.customers.find((c) => c.id === id);
-  const title = customer ? customer.name : name === 'today' ? t('needsAction') : name === 'add' ? t('addCustomer') : name in TABS ? t(name) : t('customers');
+  const title = customer ? customer.name : name === 'today' ? t('needsAction') : name === 'add' ? t('addCustomer') : Object.hasOwn(TABS, name) ? t(name) : t('customers');
   document.title = `${title} · ${t('app')}`;
   $('title').textContent = title;
   $('nav').setAttribute('aria-label', t('nav'));

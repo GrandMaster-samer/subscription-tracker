@@ -79,7 +79,7 @@ Security: every field is validated before it is stored, text is only added to th
 
 ## Going back to an earlier version
 
-Each release is tagged. Save a backup first, then redeploy the older tag. Version 1 can only show the customers as they were on the day they were moved, without later payments or renewals, so normally it is better to stay on version 2 and restore a backup.
+Each release is tagged. Save a backup first, then redeploy the older tag. Version 1 (commit `83c7dbc`) can only show the customers as they were on the day they were moved, without later payments or renewals, so normally it is better to stay on version 2 and restore a backup.
 
 ## License
 

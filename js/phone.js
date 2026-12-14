@@ -2,7 +2,7 @@ import { toLatinDigits } from './money.js';
 
 // Returns international digits for wa.me (e.g. 96171123456), or null. Defaults to Lebanon (+961).
 export function cleanPhone(raw) {
-  const s = toLatinDigits(raw ?? '').replace(/[\s().\-/‎‏‪-‮⁦-⁩]/g, '');
+  const s = toLatinDigits(raw ?? '').replace(/[\s().\-/\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
   if (!/^\+?\d+$/.test(s)) return null;
   let digits = s.replace('+', '');
   let international = s[0] === '+';

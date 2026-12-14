@@ -9,7 +9,7 @@ export const newId = () => crypto.randomUUID();
 
 // Removes control and text-direction override characters, which can disguise what a name says.
 export const cleanText = (v, max) => typeof v !== 'string' ? ''
-  : v.replace(/[\u0000-\u0009\u000b-\u001f\u007f‪-‮⁦-⁩]/g, ' ').trim().slice(0, max);
+  : v.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, max);
 
 export class DataError extends Error {}
 const check = (ok, what) => { if (!ok) throw new DataError(what); };

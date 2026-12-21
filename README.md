@@ -6,7 +6,6 @@
 <img src="https://img.shields.io/badge/JavaScript-0B1F3A?style=flat-square&logo=javascript&logoColor=F59E0B" alt="JavaScript">
 <img src="https://img.shields.io/badge/PWA-works%20offline-14B8A6?style=flat-square&labelColor=0B1F3A" alt="PWA: works offline">
 <img src="https://img.shields.io/badge/storage-IndexedDB-14B8A6?style=flat-square&labelColor=0B1F3A" alt="storage: IndexedDB">
-<img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square&labelColor=0B1F3A" alt="license: MIT">
 </p>
 
 A phone app for a small subscription business (satellite, sports channels, IPTV): who is due, who owes money, and a one-tap WhatsApp reminder. Arabic first (right to left), with English as an option. It is plain HTML, CSS and JavaScript with no libraries, no build step and no server.
@@ -83,7 +82,7 @@ Each release is tagged. Save a backup first, then redeploy the older tag. Versio
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+Copyright (c) 2026 Samer Monzer. All rights reserved. No permission is granted to use, copy, modify, or distribute this software without written permission from the owner.
 
 ---
 
